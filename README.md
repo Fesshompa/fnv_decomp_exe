@@ -125,6 +125,18 @@ That is the exception code, the address, and the function plus offset where it h
 `FalloutNV.map`. Lines starting with `first chance` are usually normal (the game handles them itself); the
 `UNHANDLED` line is the crash.
 
+### If the game exits immediately with code 0
+
+On a laptop with two GPUs (for example an integrated Intel GPU and a dedicated NVIDIA or AMD GPU), the game can show a black window or nothing at all and exit with code 0 within a few seconds. The game's first-run launcher picks the integrated GPU, which cannot start the game. The stock exe behaves the same, so this is not a defect of the custom build.
+
+Tell Windows to use the dedicated GPU for `FalloutNV.exe`:
+
+- Windows 11: **Settings > System > Display > Graphics > add `FalloutNV.exe` > Options > High performance**.
+- Windows 10: **Settings > System > Display > Graphics settings > Add a custom app > browse to `FalloutNV.exe` > Options > High performance**.
+- Or set the string value `GpuPreference` to `2;` under `HKCU\Software\Microsoft\DirectX\UserGpuPreferences` (2 = high performance, 1 = power saving, 0 = autoswitch). Back up the key first.
+
+The launcher prints a note like the one above when it sees a clean exit with no window and no exception; it cannot know why the game exited, so check the original exe too. If the original exe exits the same way, the gate is the game's first-run behavior, not the build.
+
 To check that the build tools themselves work, without the game or the compilers:
 
 ```powershell

@@ -66,7 +66,10 @@ def run(game_dir, timeout=120, on_start=None):
         mapping=error.get('mapping') or {}
         print('%s %s at %s: %s+0x%x' % ('first chance' if error['first_chance'] else 'UNHANDLED',
               error['code'],error['address'],mapping.get('symbol','outside mapped image'),mapping.get('offset',0)))
-    note=quiet_exit_note(result,time.monotonic()-started)
+    process_seconds=result.get('process_seconds')
+    if process_seconds is None:
+        process_seconds=time.monotonic()-started
+    note=quiet_exit_note(result,process_seconds)
     if note:print(note)
     print('Run report: '+str(backup))
     if changed:raise RuntimeError('installation changed during run: '+str(changed))
